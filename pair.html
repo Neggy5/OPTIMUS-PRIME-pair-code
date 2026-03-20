@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Optimus Prime - Matrix Linker</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"/>
+  <style>
+    :root {
+      --primary-color: #003366; /* Autobot Blue */
+      --secondary-color: #ffffff;
+      --accent-color: #b30000; /* Optimus Red */
+      --text-color: #1a1a1a;
+      --background-color: #f4f7f9;
+      --hover-color: #e6eff7;
+      --border-color: rgba(0, 51, 102, 0.2);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, #001f3f 0%, #003366 100%);
+      color: var(--text-color);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 15px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 450px;
+      background: var(--secondary-color);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      border: 2px solid var(--primary-color);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .container::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: var(--accent-color);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .logo {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 16px;
+      background: var(--primary-color);
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 35px;
+      color: white;
+      box-shadow: 0 4px 15px rgba(0, 51, 102, 0.3);
+      transform: rotate(-5deg);
+    }
+
+    .title {
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 5px;
+      color: var(--primary-color);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .social-icons a {
+      width: 45px;
+      height: 45px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 20px;
+      text-decoration: none;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    /* Updated Social Colors */
+    .social-icons a.wa-channel { background: #25D366; }
+    .social-icons a.wa-group { background: #128C7E; }
+    .social-icons a.github { background: #24292e; }
+    .social-icons a.telegram { background: #0088cc; }
+
+    .social-icons a:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    .toggle-container {
+      display: flex;
+      background: #eee;
+      border-radius: 12px;
+      padding: 5px;
+      margin-bottom: 25px;
+    }
+
+    .toggle-option {
+      flex: 1;
+      padding: 12px;
+      text-align: center;
+      cursor: pointer;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: 0.3s;
+    }
+
+    .toggle-option.active {
+      background: var(--primary-color);
+      color: white;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 14px;
+      border: 2px solid #ddd;
+      border-radius: 12px;
+      font-size: 16px;
+      margin-bottom: 15px;
+      transition: 0.3s;
+    }
+
+    .input-field:focus {
+      border-color: var(--primary-color);
+      outline: none;
+    }
+
+    .generate-btn {
+      width: 100%;
+      padding: 15px;
+      background: var(--accent-color);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: 0.3s;
+    }
+
+    .generate-btn:hover {
+      background: #8e0000;
+      box-shadow: 0 4px 15px rgba(179, 0, 0, 0.4);
+    }
+
+    .code-display {
+      background: #f8f9fa;
+      border: 2px dashed var(--primary-color);
+      border-radius: 12px;
+      padding: 15px;
+      text-align: center;
+      font-weight: 700;
+      margin: 20px 0;
+      color: var(--primary-color);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 55px;
+    }
+
+    .qr-display {
+      display: none;
+      text-align: center;
+      padding: 20px;
+      background: white;
+      border-radius: 12px;
+      border: 1px solid #ddd;
+    }
+
+    .qr-image {
+      width: 100%;
+      max-width: 250px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    .copy-btn {
+      width: 100%;
+      padding: 12px;
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 25px;
+      font-size: 12px;
+      color: #888;
+    }
+
+    .loading { display: none; text-align: center; margin-bottom: 10px; }
+    .loading i { animation: spin 1s linear infinite; color: var(--primary-color); font-size: 24px; }
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo"><i class="fas fa-truck-monster"></i></div>
+      <h1 class="title">Optimus Prime</h1>
+      <p class="subtitle">"Freedom is the right of all sentient beings"</p>
+      
+      <div class="social-icons">
+        <a href="https://whatsapp.com/channel/0029VbCUOf389inrrurd6n1z" target="_blank" class="wa-channel" title="WhatsApp Channel"><i class="fas fa-bullhorn"></i></a>
+        <a href="https://chat.whatsapp.com/DdZI3H1EFeOJs9TCIyVyXa" target="_blank" class="wa-group" title="Support Group"><i class="fab fa-whatsapp"></i></a>
+        <a href="" target="_blank" class="telegram" title="Telegram"><i class="fab fa-telegram-plane"></i></a>
+        <a href="https://github.com/Neggy5/OPTIMUS-PRIME" target="_blank" class="github" title="GitHub"><i class="fab fa-github"></i></a>
+      </div>
+    </div>
+
+    <div class="toggle-container">
+      <div class="toggle-option active" data-mode="pair">PAIRING</div>
+      <div class="toggle-option" data-mode="qr">QR MATRIX</div>
+    </div>
+
+    <div id="inputGroup">
+      <input type="text" id="mobileNumber" class="input-field" placeholder="Number (e.g. 23481...)">
+      <button class="generate-btn" id="submit">Initialize Link</button>
+    </div>
+
+    <div class="loading" id="loading"><i class="fas fa-sync-alt"></i></div>
+
+    <div class="code-display" id="codeDisplay">Ready for Command...</div>
+
+    <div class="qr-display" id="qrDisplay">
+      <img id="qrImage" class="qr-image" src="" alt="QR">
+      <p id="qrInstructions" style="font-size: 12px; color: #555;"></p>
+    </div>
+
+    <button class="copy-btn" id="copy" onclick="copyCode()"><i class="fas fa-copy"></i> Copy Data</button>
+
+    <div class="footer">
+      <p>© 2026 | Powered by Optimus Prime MD</p>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.0.0-alpha.1/axios.min.js"></script>
+  <script>
+    let currentMode = 'pair';
+
+    document.querySelectorAll('.toggle-option').forEach(option => {
+      option.addEventListener('click', function() {
+        const mode = this.dataset.mode;
+        if (mode === currentMode) return;
+        document.querySelectorAll('.toggle-option').forEach(opt => opt.classList.remove('active'));
+        this.classList.add('active');
+        currentMode = mode;
+
+        if (mode === 'pair') {
+          document.getElementById('inputGroup').style.display = 'block';
+          document.getElementById('codeDisplay').style.display = 'flex';
+          document.getElementById('qrDisplay').style.display = 'none';
+          document.getElementById('codeDisplay').innerText = 'Ready for Command...';
+        } else {
+          document.getElementById('inputGroup').style.display = 'none';
+          generateQRCode();
+        }
+      });
+    });
+
+    async function generateQRCode() {
+      const qrDisplay = document.getElementById("qrDisplay");
+      const codeDisplay = document.getElementById("codeDisplay");
+      const loading = document.getElementById("loading");
+
+      loading.style.display = "block";
+      qrDisplay.style.display = 'none';
+      codeDisplay.style.display = 'none';
+
+      try {
+        const res = await axios('/qr');
+        if (res.data.qr) {
+          document.getElementById('qrImage').src = res.data.qr;
+          document.getElementById('qrInstructions').innerText = "Scan the Matrix with Linked Devices";
+          qrDisplay.style.display = 'block';
+        }
+      } catch (e) {
+        codeDisplay.style.display = 'flex';
+        codeDisplay.innerText = "Matrix Error";
+      } finally {
+        loading.style.display = "none";
+      }
+    }
+
+    document.getElementById("submit").addEventListener("click", async () => {
+      const num = document.getElementById("mobileNumber").value.replace(/[^0-9]/g, "");
+      const display = document.getElementById("codeDisplay");
+      const loading = document.getElementById("loading");
+
+      if (!num) return alert("Enter Number");
+      loading.style.display = "block";
+
+      try {
+        const res = await axios(`/pair?number=${num}`);
+        display.innerText = res.data.code ? `CODE: ${res.data.code}` : "Service Offline";
+      } catch (e) {
+        display.innerText = "Error Connecting";
+      } finally {
+        loading.style.display = "none";
+      }
+    });
+
+    function copyCode() {
+      const text = document.getElementById("codeDisplay").innerText.replace('CODE: ', '');
+      if(text === "Ready for Command...") return;
+      navigator.clipboard.writeText(text);
+      const btn = document.getElementById("copy");
+      btn.innerText = "Copied!";
+      setTimeout(() => btn.innerHTML = '<i class="fas fa-copy"></i> Copy Data', 2000);
+    }
+  </script>
+</body>
+</html>
